@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate, useParams } from 'react-router';
+import { useLocation, useNavigate, useParams } from 'react-router';
 import { loadAttempt } from '../store/testSlice.js';
 
 const CONTROLS = [
@@ -17,7 +17,9 @@ export default function DirectionsPage() {
   const { attemptId } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const location = useLocation();
   const attempt = useSelector((state) => state.test.attempt);
+  const returnTo = location.state?.returnTo ?? 1;
 
   useEffect(() => {
     dispatch(loadAttempt(attemptId));
@@ -47,7 +49,7 @@ export default function DirectionsPage() {
         <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/practice')}>
           <img src="/icons/back.svg" alt="Go Back" width="18" height="18" /> Go Back
         </button>
-        <button type="button" className="btn btn-primary" onClick={() => navigate(`/test/${attemptId}/q/1`)}>
+        <button type="button" className="btn btn-primary" onClick={() => navigate(`/test/${attemptId}/q/${returnTo}`)}>
           <img src="/icons/begin.svg" alt="Begin" width="18" height="18" /> Begin
         </button>
       </div>

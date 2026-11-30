@@ -21,7 +21,7 @@ function stopSpeaking() {
   window.speechSynthesis?.cancel();
 }
 
-export default function Toolbar({ attempt, question }) {
+export default function Toolbar({ attempt, question, onHelp }) {
   const dispatch = useDispatch();
   const tool = useSelector((state) => state.test.tool);
   const flagged = useSelector((state) => Boolean(state.test.flags[question.id]));
@@ -60,7 +60,15 @@ export default function Toolbar({ attempt, question }) {
         <button type="button" className="tool-btn" onClick={handleReadAloud}>
           <img src={reading ? '/icons/pause.svg' : '/icons/play.svg'} alt="" width="18" height="18" /> Read aloud
         </button>
-        <Link className="tool-btn" to={`/test/${attempt.id}/directions`}>
+        <Link
+          className="tool-btn"
+          to={`/test/${attempt.id}/directions`}
+          onClick={(event) => {
+            if (!onHelp) return;
+            event.preventDefault();
+            onHelp();
+          }}
+        >
           <img src="/icons/help.svg" alt="" width="18" height="18" /> Help
         </Link>
         <button

@@ -57,8 +57,12 @@ export default function QuestionPage() {
     if (await save()) goTo(nextQuestionNumber(n, total, Boolean(flags[question.id])));
   }
 
-  function handleBack() {
-    if (n > 1) goTo(n - 1);
+  async function handleBack() {
+    if (n > 1 && (await save())) goTo(n - 1);
+  }
+
+  async function handleHelp() {
+    if (await save()) navigate(`/test/${attemptId}/directions`, { state: { returnTo: n } });
   }
 
   async function handleStrip(number) {
@@ -75,7 +79,7 @@ export default function QuestionPage() {
         <Timer key={attempt.id} attempt={attempt} />
       </div>
 
-      <Toolbar attempt={attempt} question={question} />
+      <Toolbar attempt={attempt} question={question} onHelp={handleHelp} />
 
       <main className="test-body">
         <section className={`passage tool-${tool}`} aria-label="Passage">
