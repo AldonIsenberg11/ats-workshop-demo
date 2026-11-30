@@ -4,13 +4,13 @@ A Cloudflare Worker that gives each workshop Codespace its own OpenRouter key. A
 
 ## How it works
 
-1. In the Codespace, the person types `npm run workshop-key` (`.devcontainer/workshop-key.mjs`). Nothing runs it automatically.
+1. In the Codespace, the person types `npm run workshop-key` (`.devcontainer/workshop-key.mjs`). Nothing runs it automatically. It calls `WORKSHOP_KEY_URL` (from `.devcontainer/devcontainer.json`), or else the URL in the script (for a local clone).
 2. It first asks the service with no code (a person who has a key gets it again). If a code is needed, it asks: "Event code:".
-3. The script sends `POST /key` with `Authorization: Bearer $GITHUB_TOKEN` (the token that Codespaces gives each Codespace) and `{ "code": "<event code>" }`.
+3. The script sends `POST /key` with `Authorization: Bearer $GITHUB_TOKEN` (the token that Codespaces gives each Codespace; on a local clone, the GitHub CLI's token from `gh auth token`) and `{ "code": "<event code>" }`.
 4. The Worker asks `https://api.github.com/user` for the login of that token. It does not keep or log the token.
 5. If KV has a key for that login, the Worker gives back the same key, **with no event code** (a rebuild does not need the code and does not make a second key).
-6. If not, the code must match the `EVENT_CODE` secret (case and spaces do not matter). A wrong code gets 403. After `WRONG_CODE_LIMIT_PER_HOUR` (default 5) wrong codes in an hour for one login, or from one IP address, the Worker answers 429.
-7. When KV has `MAX_KEYS` keys (default 45), the Worker makes no more and answers 409: "All workshop keys are given out. Ask Will for a key."
+6. If not, the code must match the `EVENT_CODE` secret (case and spaces do not matter). A wrong code gets 403. After `WRONG_CODE_LIMIT_PER_HOUR` (default 5) wrong codes in an hour for one login, or `WRONG_CODE_LIMIT_PER_IP_PER_HOUR` (default 60) from one IP address, the Worker answers 429. The limit for each IP is higher because people on a local clone all use the venue's IP address.
+7. When KV has `MAX_KEYS` keys (60 in `wrangler.toml`), the Worker makes no more and answers 409: "All workshop keys are given out. Ask Will for a key."
 8. Else it makes a key with OpenRouter `POST https://openrouter.ai/api/v1/keys`, body `{ "name": "ats-workshop-<login>", "limit": KEY_LIMIT_USD, "expires_at": KEY_EXPIRES_AT }`, and keeps `{ key, hash }` in KV.
 9. The script saves the key in `~/.config/ats-workshop/openrouter.env` (mode 600) and adds one line to `~/.bashrc` and `~/.zshrc` that loads it, so new terminals have `OPENROUTER_API_KEY`; `opencode.json` reads `{env:OPENROUTER_API_KEY}`. A Codespaces secret `OPENROUTER_API_KEY`, if a person has one, wins.
 
@@ -50,7 +50,7 @@ Set up once:
    - `OPENROUTER_MANAGEMENT_KEY`: the OpenRouter management key.
    - `EVENT_CODE`: the code for the room, for example `prairie owl 2026`.
    - `ADMIN_TOKEN`: a long random string, for example from `openssl rand -hex 32`.
-3. Run the workflow (or push to `main`). Copy the URL from the job summary into `.devcontainer/devcontainer.json` (`containerEnv.WORKSHOP_KEY_URL`) and push.
+3. Run the workflow (or push to `main`). Copy the URL from the job summary into `.devcontainer/devcontainer.json` (`containerEnv.WORKSHOP_KEY_URL`) and into `DEFAULT_KEY_URL` in `.devcontainer/workshop-key.mjs` (for local clones), and push.
 
 To change the event code, change the repo secret and run the workflow again (people who have a key keep it). To change the limit, the expiry or `MAX_KEYS`, edit `[vars]` in `wrangler.toml` and push.
 

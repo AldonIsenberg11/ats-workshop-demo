@@ -1,15 +1,19 @@
 // `npm run workshop-key`: gets this Codespace's OpenRouter key from the workshop key service (provisioner/).
+// It also works on a local clone: it then uses the GitHub CLI's token (`gh auth token`) if GITHUB_TOKEN is not set.
 //
 // It asks for the event code (not needed if this GitHub account has a key already, for example after a
 // rebuild), and saves the key where opencode reads it: opencode's auth file
 // (~/.local/share/opencode/auth.json), so it works at once, in the same terminal. It also saves it in
 // ~/.config/ats-workshop/openrouter.env and adds one line to ~/.bashrc and ~/.zshrc, so that new terminals
-// have OPENROUTER_API_KEY too.
+// have OPENROUTER_API_KEY too (not on Windows: there, opencode reads the key from its auth file only).
+import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 
+// The deployed key service (provisioner/). WORKSHOP_KEY_URL (set in .devcontainer/devcontainer.json) wins.
+const DEFAULT_KEY_URL = 'https://ats-workshop-keys.willtcarey-8a6.workers.dev';
 const DIR = join(homedir(), '.config', 'ats-workshop');
 const KEY_FILE = join(DIR, 'openrouter.env');
 const NEXT = 'Now type:  opencode';
@@ -34,6 +38,7 @@ function saveForOpencode(key) {
 
 function saveKey(key) {
   saveForOpencode(key);
+  if (process.platform === 'win32') return;
   mkdirSync(DIR, { recursive: true, mode: 0o700 });
   writeFileSync(KEY_FILE, `export OPENROUTER_API_KEY='${key.replaceAll("'", '')}'\n`, { mode: 0o600 });
   const line = `[ -z "$OPENROUTER_API_KEY" ] && [ -f "${KEY_FILE}" ] && . "${KEY_FILE}"`;
@@ -44,15 +49,31 @@ function saveKey(key) {
   }
 }
 
+// A Codespace has GITHUB_TOKEN. On a local clone, use the GitHub CLI's token, if the person is signed in.
+function githubToken() {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
+  try {
+    return execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 10_000 }).trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+const token = githubToken();
+const NO_TOKEN = [
+  '✗ No GitHub token.',
+  'In a Codespace: rebuild the Codespace, or ask Will.',
+  'On your own computer: install the GitHub CLI (https://cli.github.com), type  gh auth login,',
+  'then type  npm run workshop-key  again.',
+];
+
 async function requestKey(code) {
-  const url = process.env.WORKSHOP_KEY_URL;
-  if (!url) return { error: 'the key service address (WORKSHOP_KEY_URL) is not set. Rebuild the Codespace, or ask Will.' };
-  if (!process.env.GITHUB_TOKEN) return { error: 'this Codespace has no GITHUB_TOKEN. Ask Will.' };
+  const url = process.env.WORKSHOP_KEY_URL || DEFAULT_KEY_URL;
   for (let attempt = 1; ; attempt++) {
     try {
       const response = await fetch(new URL('/key', url), {
         method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(code ? { code } : {}),
         signal: AbortSignal.timeout(20_000),
       });
@@ -74,6 +95,11 @@ function done(result) {
 if (process.env.OPENROUTER_API_KEY) {
   say('✓ This terminal has a key already (OPENROUTER_API_KEY). Type:  opencode');
   process.exit(0);
+}
+
+if (!token) {
+  say(...NO_TOKEN);
+  process.exit(1);
 }
 
 // A GitHub account that has a key already (for example after a rebuild) gets it with no event code.

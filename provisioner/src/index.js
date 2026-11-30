@@ -8,7 +8,7 @@
 //
 // Secrets (wrangler secret put): OPENROUTER_MANAGEMENT_KEY, ADMIN_TOKEN, EVENT_CODE.
 // Vars (wrangler.toml): KEY_LIMIT_USD, KEY_EXPIRES_AT, KEY_NAME_PREFIX, MAX_KEYS, RATE_LIMIT_PER_HOUR,
-//   WRONG_CODE_LIMIT_PER_HOUR.
+//   WRONG_CODE_LIMIT_PER_HOUR (for each login), WRONG_CODE_LIMIT_PER_IP_PER_HOUR (for each IP address).
 // KV (binding KEYS): key:<login> -> { key, hash, name, limit, createdAt };
 //   rate:<login>:<hour>, wrong:login:<login>:<hour>, wrong:ip:<ip>:<hour> -> counts.
 import { githubLogin, UpstreamError } from './github.js';
@@ -38,6 +38,8 @@ function settings(env) {
     maxKeys: Number(env.MAX_KEYS || 45),
     ratePerHour: Number(env.RATE_LIMIT_PER_HOUR || 10),
     wrongCodesPerHour: Number(env.WRONG_CODE_LIMIT_PER_HOUR || 5),
+    // Higher than the limit for each login: on a local clone, all the laptops on the venue Wi-Fi have one IP address.
+    wrongCodesPerIpPerHour: Number(env.WRONG_CODE_LIMIT_PER_IP_PER_HOUR || 60),
   };
 }
 
@@ -87,7 +89,7 @@ async function handleKey(request, env) {
   const wrongByIp = `wrong:ip:${ip}`;
   const tooManyWrong = async () =>
     (await readCount(env, wrongByLogin)) >= config.wrongCodesPerHour ||
-    (await readCount(env, wrongByIp)) >= config.wrongCodesPerHour;
+    (await readCount(env, wrongByIp)) >= config.wrongCodesPerIpPerHour;
 
   const body = await request.json().catch(() => ({}));
   const code = normalizeCode(body?.code);

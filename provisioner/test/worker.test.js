@@ -162,11 +162,21 @@ describe('POST /key', () => {
   });
 
   it('limits wrong event codes for each IP address', async () => {
+    const testEnv = { ...env, WRONG_CODE_LIMIT_PER_IP_PER_HOUR: '5' };
     const ip = '192.0.2.7';
     const tokens = ['token-alice', 'token-bob', 'token-carol', 'token-alice', 'token-bob'];
-    for (const token of tokens) expect((await postKey(token, { code: 'guess', ip })).status).toBe(403);
-    expect((await postKey('token-carol', { ip })).status).toBe(429);
-    expect((await postKey('token-carol', { ip: '192.0.2.8' })).status).toBe(201);
+    for (const token of tokens) expect((await postKey(token, { code: 'guess', ip, testEnv })).status).toBe(403);
+    expect((await postKey('token-carol', { ip, testEnv })).status).toBe(429);
+    expect((await postKey('token-carol', { ip: '192.0.2.8', testEnv })).status).toBe(201);
+  });
+
+  it('lets a room on one IP address (local clones on the venue Wi-Fi) make more wrong codes than one login', async () => {
+    const ip = '192.0.2.9';
+    for (const token of ['token-alice', 'token-bob', 'token-mallory']) {
+      for (let i = 0; i < 4; i++) expect((await postKey(token, { code: 'guess', ip })).status).toBe(403);
+    }
+    // 12 wrong codes from this IP address: more than the limit for one login, less than the limit for one IP.
+    expect((await postKey('token-carol', { ip })).status).toBe(201);
   });
 
   it('limits all requests of one login in an hour', async () => {

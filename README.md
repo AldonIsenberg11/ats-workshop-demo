@@ -20,7 +20,7 @@ Then open the "Prairie Practice" port (5173). Sign in with one of these:
 | `student2` | `practice2` | Supports on (read aloud, extra time, high contrast) and a test in progress |
 | `student3` | `practice3` | No results yet |
 
-To run it on your own computer: Node 24, then `npm ci`, `cp .env.example .env`, `npm run seed`, `npx playwright install chromium`, `npm run dev`.
+To run it on your own computer, see "On your own computer (no Codespace)".
 
 ## Scripts
 
@@ -46,6 +46,24 @@ It asks for the **event code**. Type the code that Will gives you and press Ente
 ```
 
 Then type `opencode` (in the same terminal). If you rebuild the Codespace, run `npm run workshop-key` again: you get the same key, with no code. If you see `✗`, read the message, try again, or ask Will.
+
+## On your own computer (no Codespace)
+
+Use this only if a Codespace does not work for you. You need Node 24, git and the [GitHub CLI](https://cli.github.com). In a terminal:
+
+```
+git clone https://github.com/brandnewbox/ats-workshop-demo.git
+cd ats-workshop-demo
+npm ci
+cp .env.example .env
+npm run seed
+npx playwright install --with-deps chromium
+npm i -g opencode-ai@1.19.6
+gh auth login
+npm run workshop-key
+```
+
+`npm run workshop-key` uses your GitHub CLI sign-in (`gh auth token`) to find your GitHub username. Then it works the same as in a Codespace. On Windows, use the same commands in PowerShell. Then type `opencode`, and `npm run dev` in a second terminal (the app is at http://localhost:5173).
 
 ## The agent
 
