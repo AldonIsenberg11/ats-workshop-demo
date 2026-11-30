@@ -2,7 +2,7 @@
 
 You can work with an agent in five modes. Each mode gives more of the work to the agent. In each mode, you decide less of the code and you review more of the result.
 
-You do not have to use only one mode. Use the mode that fits the task.
+Consultant is where many people start. Do not stay there: an agent that can see your code gives better answers. You do not have to use only one of the other four modes. Use the mode that fits the task.
 
 | Mode | What you ask | Who types the code | Where you approve | Who runs the tests |
 |---|---|---|---|---|
@@ -18,9 +18,9 @@ You do not have to use only one mode. Use the mode that fits the task.
 
 The chat is in a different window, for example in the browser. The agent cannot see your code. You ask a general question, then you read the answer and change it to fit your code.
 
-- **Use it for:** a new idea, a library you do not know, a short explanation.
 - **Example:** "How do I keep data when the user goes to a different page in JavaScript?"
-- **Look out for:** an answer that is correct in general, but not correct for your code.
+- **The problem:** the answer is correct in general, but it does not know your code. You do all the work to make it fit.
+- **Instead:** ask the same question to an agent in your repo. For example: "How does this app keep data between pages? Do not change any files." It reads your code before it answers.
 
 ### Pair programmer
 
@@ -57,10 +57,10 @@ The agent works in a different place, not on your computer. You see only the pul
 
 ## Which mode?
 
-- **You do not know what you want yet:** use Consultant.
+- **You do not know what you want yet:** ask an agent in your repo for options. Tell it not to change any files yet.
 - **You know each step:** use Pair programmer.
 - **You know the result, and you can check it:** use Implementer.
 - **You can write the acceptance criteria, and CI can check most of them:** use Delivery agent.
 - **The team does the same work again and again, and it has clear rules:** use Managed teammate.
 
-If you are not sure, use the mode before it. Then go to the next mode when you trust the result.
+If you are not sure, use the mode before it. Then go to the next mode when you trust the result. Start at Pair programmer, not at Consultant.
