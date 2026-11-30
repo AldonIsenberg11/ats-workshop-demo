@@ -57,8 +57,8 @@ export default function QuestionPage() {
     if (await save()) goTo(nextQuestionNumber(n, total, Boolean(flags[question.id])));
   }
 
-  function handleBack() {
-    if (n > 1) goTo(n - 1);
+  async function handleBack() {
+    if (n > 1 && (await save())) goTo(n - 1);
   }
 
   async function handleStrip(number) {
