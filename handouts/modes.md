@@ -2,7 +2,7 @@
 
 You can work with an agent in five modes. Each mode gives more of the work to the agent. In each mode, you decide less of the code and you review more of the result.
 
-Consultant is where many people start. Do not stay there: an agent that can see your code gives better answers. You do not have to use only one of the other four modes. Use the mode that fits the task.
+Consultant is where many people start. For work on your code, do not stay there: an agent that can see your code gives better answers. You do not have to use only one mode. Use the mode that fits the task.
 
 | Mode | What you ask | Who types the code | Where you approve | Who runs the tests |
 |---|---|---|---|---|
@@ -18,9 +18,9 @@ Consultant is where many people start. Do not stay there: an agent that can see 
 
 The chat is in a different window, for example in the browser. The agent cannot see your code. You ask a general question, then you read the answer and change it to fit your code.
 
-- **Example:** "How do I keep data when the user goes to a different page in JavaScript?"
-- **The problem:** the answer is correct in general, but it does not know your code. You do all the work to make it fit.
-- **Instead:** ask the same question to an agent in your repo. For example: "How does this app keep data between pages? Do not change any files." It reads your code before it answers.
+- **Use it for:** a quick prototype that is not part of your code. Chat apps have artifact tools (for example, Claude artifacts or ChatGPT canvas) that make a page or a small app that you can try at once. Use it to try an idea, or to show a design to the team.
+- **Example:** "Make a prototype of a test timer that shows a warning when 5 minutes are left."
+- **Do not use it for:** questions about your code. The answer is correct in general, but it does not know your code, and you do all the work to make it fit. Ask an agent in your repo: "How does this app keep data between pages? Do not change any files." It reads your code before it answers.
 
 ### Pair programmer
 
@@ -57,10 +57,11 @@ The agent works in a different place, not on your computer. You see only the pul
 
 ## Which mode?
 
-- **You do not know what you want yet:** ask an agent in your repo for options. Tell it not to change any files yet.
+- **You want to try an idea or show a design, outside your code:** use Consultant, with an artifact tool.
+- **You do not know how to change your code yet:** ask an agent in your repo for options. Tell it not to change any files yet.
 - **You know each step:** use Pair programmer.
 - **You know the result, and you can check it:** use Implementer.
 - **You can write the acceptance criteria, and CI can check most of them:** use Delivery agent.
 - **The team does the same work again and again, and it has clear rules:** use Managed teammate.
 
-If you are not sure, use the mode before it. Then go to the next mode when you trust the result. Start at Pair programmer, not at Consultant.
+If you are not sure, use the mode before it. Then go to the next mode when you trust the result. For work on your code, start at Pair programmer, not at Consultant.
