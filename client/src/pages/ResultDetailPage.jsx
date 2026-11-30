@@ -60,6 +60,7 @@ export default function ResultDetailPage() {
             key={f}
             type="button"
             className={`btn btn-sm${filter === f ? ' btn-primary' : ' btn-outline-primary'}`}
+            aria-pressed={filter === f}
             onClick={() => setFilter(f)}
           >
             {f}
