@@ -14,7 +14,7 @@
     "seed": "node --env-file-if-exists=.env server/src/seed.js",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "vitest run --project=app && playwright test --project=app",
+    "test": "vitest run --project=app",
     "test:unit": "vitest run --project=app",
     "test:e2e": "playwright test --project=app",
     "workshop-key": "node .devcontainer/workshop-key.mjs"

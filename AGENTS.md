@@ -7,7 +7,8 @@ Prairie Practice: a practice test app. React 19 + Vite, React Router, Redux Tool
 - `npm run dev`: the API on port 3001 and the app on port 5173 (Vite proxies `/api`).
 - `npm run seed`: makes the database again from `server/data/seed/*.json`.
 - Accounts: `student1` / `practice1` (has results), `student2` / `practice2` (supports on), `student3` / `practice3` (new).
-- `npm test`: the app tests in `tests/app` (Vitest, then Playwright). They must pass.
+- `npm test`: the app tests in `tests/app` (Vitest). They must pass.
+- `npm run test:e2e`: the browser smoke tests (Playwright). Slower; run them when you change a whole page or flow.
 - `npm run lint`: ESLint.
 
 ## Rules
