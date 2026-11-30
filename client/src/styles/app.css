@@ -177,8 +177,8 @@ body {
   margin: 1rem 0 0;
 }
 
-#root .login-page .form-control:focus {
-  outline-color: #ffff00;
+#root .login-page .form-control:focus-visible {
+  outline-color: var(--pp-focus);
 }
 
 /* ---------- Home ---------- */
@@ -274,8 +274,7 @@ body {
   color: #495057;
 }
 
-#root .test-card .btn:focus {
-  outline: none;
+#root .test-card .btn:focus-visible {
   box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
 }
 
@@ -362,8 +361,8 @@ body {
   margin-left: auto;
 }
 
-#root .tool-btn:focus {
-  outline: none;
+#root .tool-btn:focus-visible {
+  outline-offset: 2px;
 }
 
 .calculator {
@@ -607,8 +606,8 @@ body {
   color: #495057;
 }
 
-#root .support-toggle:focus {
-  outline: 3px solid #ffff00;
+#root .support-toggle:focus-visible {
+  outline: 3px solid var(--pp-focus);
 }
 
 .parent-email {
