@@ -90,7 +90,7 @@ export default function SupportsPage() {
           {TOGGLES.map((t) => (
             <li key={t.key} className="support-item card">
               <div className="card-body">
-                <img src={t.icon} alt="Media content" width="32" height="32" className="support-picture" />
+                <img src={t.icon} alt="" width="32" height="32" className="support-picture" />
                 <div
                   className={`support-toggle${supports[t.key] ? ' support-on' : ''}`}
                   tabIndex={0}

@@ -37,7 +37,7 @@ export default function DirectionsPage() {
       <ul className="directions-list">
         {CONTROLS.map((control) => (
           <li key={control.name}>
-            <img src={control.icon} alt="Media content" width="24" height="24" />
+            <img src={control.icon} alt="" width="24" height="24" />
             <span>
               <strong>{control.name}</strong> {control.text}
             </span>
@@ -47,10 +47,10 @@ export default function DirectionsPage() {
       <p>When you finish, the review screen shows the questions that you did not answer or that you flagged.</p>
       <div className="directions-actions">
         <button type="button" className="btn btn-outline-secondary" onClick={() => navigate('/practice')}>
-          <img src="/icons/back.svg" alt="Go Back" width="18" height="18" /> Go Back
+          <img src="/icons/back.svg" alt="" width="18" height="18" /> Go Back
         </button>
         <button type="button" className="btn btn-primary" onClick={() => navigate(`/test/${attemptId}/q/${returnTo}`)}>
-          <img src="/icons/begin.svg" alt="Begin" width="18" height="18" /> Begin
+          <img src="/icons/begin.svg" alt="" width="18" height="18" /> Begin
         </button>
       </div>
     </main>
