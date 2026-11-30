@@ -54,7 +54,7 @@ export default function QuestionPage() {
   }
 
   async function handleNext() {
-    if (await save()) goTo(nextQuestionNumber(n, total, Boolean(flags[question.id])));
+    if (await save()) goTo(nextQuestionNumber(n, total));
   }
 
   async function handleBack() {
