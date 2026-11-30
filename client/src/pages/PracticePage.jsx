@@ -37,7 +37,7 @@ export default function PracticePage() {
 
   return (
     <>
-      <div className="page-title">Practice</div>
+      <h1 className="page-title">Practice</h1>
       <p>Choose a subject and a grade, then start a practice test.</p>
 
       <div className="filter-row">
