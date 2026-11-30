@@ -583,6 +583,12 @@ body {
   font-weight: 600;
   cursor: pointer;
   user-select: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  text-align: left;
 }
 
 .support-switch {
