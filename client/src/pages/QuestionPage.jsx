@@ -102,7 +102,7 @@ export default function QuestionPage() {
                     type="radio"
                     className="form-check-input"
                     name={`question-${question.id}`}
-                    aria-label={`Option ${LETTERS[i]}`}
+                    aria-label={`Option ${LETTERS[i]}: ${text}`}
                     checked={choice === i}
                     onChange={() => dispatch(selectAnswer({ questionId: question.id, choice: i }))}
                   />
